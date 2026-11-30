@@ -1,3 +1,4 @@
+README.md
 pyproject.toml
 src/transport_models/__init__.py
 src/transport_models/diffusivity_models.py
@@ -11,3 +12,4 @@ src/transport_models.egg-info/SOURCES.txt
 src/transport_models.egg-info/dependency_links.txt
 src/transport_models.egg-info/requires.txt
 src/transport_models.egg-info/top_level.txt
+tests/test_imports.py

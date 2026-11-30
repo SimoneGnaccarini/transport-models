@@ -8,3 +8,12 @@ Description-Content-Type: text/markdown
 Requires-Dist: numpy<3,>=1.26
 Requires-Dist: scipy<2,>=1.11
 Requires-Dist: matplotlib<4,>=3.8
+
+Transport Models
+Python package containing reusable models for gas solubility, thermodynamics and membrane transport calculations.
+
+Installation
+Install version 0.1.0 from GitHub:
+
+python -m pip install \
+"transport-models @ git+https://github.com/USERNAME/transport-models.git@v0.1.0"
