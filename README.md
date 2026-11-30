@@ -1,6 +1,6 @@
 # Transport Models
 
-Reusable Python models for gas solubility, thermodynamics, and membrane-transport calculations.
+Reusable Python functions for gas transport models, thermodynamics, and numerical models.
 
 This repository contains the reusable scientific functions used by projects such as [`transport-properties-analysis`](https://github.com/SimoneGnaccarini/transport-properties-analysis).
 
@@ -10,12 +10,12 @@ Project-specific experimental data, executable analyses, figures, and fitted res
 
 ```text
 transport-models/
-├── src/                # Python package source code
-├── tests/              # Automated tests
-├── pyproject.toml      # Package metadata, dependencies, and build configuration
-├── .gitignore          # Files and folders that Git must not track
-├── LICENSE             # Software license
-└── README.md           # Installation and usage instructions
+├── src/             # Python package source code
+├── tests/           # Automated tests
+├── pyproject.toml   # Package metadata, dependencies, and build configuration
+├── .gitignore       # Files and folders that Git must not track
+├── LICENSE          # Software license
+└── README.md        # Installation and usage instructions
 ```
 
 ## Requirements
@@ -116,17 +116,49 @@ The expected result is:
 No broken requirements found.
 ```
 
-## Installation through an analysis repository
+## Installing a specific version
 
-When `transport-models` is listed inside another project's `requirements.txt`, users do not need to install it separately.
+For reproducibility, a project can depend on a specific version of
+`transport-models` rather than always using the latest development branch.
 
-For example, the `requirements.txt` file of `transport-properties-analysis` can contain:
+### Install the latest version from the main branch
 
 ```text
 transport-models @ git+https://github.com/SimoneGnaccarini/transport-models.git@master
 ```
 
-The user then installs all dependencies together:
+### Install a specific release
+
+If a release tag is available (recommended):
+
+```text
+transport-models @ git+https://github.com/SimoneGnaccarini/transport-models.git@v1.0.0
+```
+
+```text
+transport-models @ git+https://github.com/SimoneGnaccarini/transport-models.git@v1.1.0
+```
+
+### Install a specific commit
+
+For complete reproducibility, a project can pin an exact commit:
+
+```text
+transport-models @ git+https://github.com/SimoneGnaccarini/transport-models.git@8c2f3b1
+```
+
+where `8c2f3b1` is the commit hash.
+
+### Example requirements.txt
+
+```text
+numpy>=1.26
+scipy>=1.13
+
+transport-models @ git+https://github.com/SimoneGnaccarini/transport-models.git@v1.0.0
+```
+
+The package is installed automatically together with all other dependencies:
 
 ```bash
 python -m pip install -r requirements.txt
@@ -179,8 +211,6 @@ python -m pytest -v
 
 A successful test run should end without `failed` or `error` entries.
 
-Passing tests indicate that the tested cases behave as expected. They do not prove that every possible input, scientific assumption, or numerical condition is correct.
-
 ## Updating an installed development version
 
 If you cloned the repository for development, first check for local modifications:
@@ -220,8 +250,6 @@ For a reproducible analysis, install a release tag:
 python -m pip install "transport-models @ git+https://github.com/SimoneGnaccarini/transport-models.git@v0.1.0"
 ```
 
-Use this command only after the `v0.1.0` tag has actually been created.
-
 Alternatively, install an exact validated commit:
 
 ```bash
@@ -230,9 +258,9 @@ python -m pip install "transport-models @ git+https://github.com/SimoneGnaccarin
 
 Replace `COMMIT_HASH` with the complete Git commit hash.
 
-## Guidance for students and contributors
+## Guidance for contributors
 
-Students who only need to run an analysis should normally work in the corresponding analysis repository, such as `transport-properties-analysis`.
+Contributors who only need to run an analysis should normally work in the corresponding analysis repository, such as `transport-properties-analysis`.
 
 They may inspect this repository to understand:
 
