@@ -2,42 +2,59 @@
 
 Reusable Python models for gas solubility, thermodynamics, and membrane-transport calculations.
 
-This repository is a **Python package**. It contains reusable functions and models; project-specific data and executable analyses belong in a separate analysis repository, such as [`solubility-analysis`](https://github.com/SimoneGnaccarini/solubility-analysis).
+This repository contains the reusable scientific functions used by projects such as [`transport-properties-analysis`](https://github.com/SimoneGnaccarini/transport-properties-analysis).
+
+Project-specific experimental data, executable analyses, figures, and fitted results should be stored in the corresponding analysis repository rather than in this package.
+
+## Repository structure
+
+```text
+transport-models/
+├── src/                # Python package source code
+├── tests/              # Automated tests
+├── pyproject.toml      # Package metadata, dependencies, and build configuration
+├── .gitignore          # Files and folders that Git must not track
+├── LICENSE             # Software license
+└── README.md           # Installation and usage instructions
+```
 
 ## Requirements
 
-Before starting, install:
+Install the following programs before continuing:
 
 - **Python 3.10 or later**: <https://www.python.org/downloads/>
 - **Git**: <https://git-scm.com/downloads>
+- An internet connection for the first installation
 
-Check that both programs are available by opening Terminal on macOS/Linux or PowerShell on Windows and running:
+Check that Python and Git are installed:
 
 ```bash
 python --version
 git --version
 ```
 
-On macOS or Linux, if `python` is not recognized, try:
+On macOS/Linux, if `python` is not recognized, try:
 
 ```bash
 python3 --version
 ```
 
+On Windows, if `python` is not recognized, try:
+
+```powershell
+py --version
+```
+
 ## Installation for users
 
-The recommended method is to install the package directly from GitHub inside a virtual environment.
+Users who only need the models do not need to clone or modify this repository manually.
 
-### 1. Create a working folder
-
-Choose a location in which to keep your Python projects. Then open Terminal or PowerShell in that location.
-
-### 2. Create a virtual environment
+### 1. Create a virtual environment
 
 #### macOS/Linux
 
 ```bash
-mkdir transport-models-test
+mkdir -p transport-models-test
 cd transport-models-test
 python3 -m venv .venv
 source .venv/bin/activate
@@ -54,138 +71,197 @@ py -m venv .venv
 
 After activation, `(.venv)` should appear at the beginning of the command line.
 
-If PowerShell blocks activation, run this command once in the same PowerShell window and then try activation again:
+If PowerShell blocks activation, run:
 
 ```powershell
 Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
 .venv\Scripts\Activate.ps1
 ```
 
-### 3. Update pip
+### 2. Install the package
+
+Update `pip`:
 
 ```bash
 python -m pip install --upgrade pip
 ```
 
-### 4. Install Transport Models from GitHub
+Install the package from GitHub:
 
 ```bash
 python -m pip install "transport-models @ git+https://github.com/SimoneGnaccarini/transport-models.git@master"
 ```
 
-The quotation marks are recommended, especially in PowerShell.
+The `master` branch represents the latest development version and may change over time.
 
-### 5. Check the installation
+For reproducible research, the analysis repository should install a validated release tag or exact commit rather than the continuously changing `master` branch.
+
+### 3. Verify the installation
+
+Check that the package is installed:
 
 ```bash
 python -m pip show transport-models
 ```
 
-The command should display information including the package name and installed version.
-
-Also run:
+Check for broken dependencies:
 
 ```bash
-python -c "import transport_models; print('transport-models imported successfully')"
+python -m pip check
 ```
 
-If the final message is printed without an error, the package can be imported correctly.
+The expected result is:
 
-> If the import name defined in `src/` is not `transport_models`, replace it in the command above with the actual package-directory name. The distribution name used by `pip` and the Python import name can differ.
+```text
+No broken requirements found.
+```
+
+## Installation through an analysis repository
+
+When `transport-models` is listed inside another project's `requirements.txt`, users do not need to install it separately.
+
+For example, the `requirements.txt` file of `transport-properties-analysis` can contain:
+
+```text
+transport-models @ git+https://github.com/SimoneGnaccarini/transport-models.git@master
+```
+
+The user then installs all dependencies together:
+
+```bash
+python -m pip install -r requirements.txt
+```
 
 ## Installation for development
 
-Use this method if you want to modify the models or run the tests.
+Use this procedure only if you want to inspect, modify, or test the source code.
+
+Clone the repository:
 
 ```bash
 git clone https://github.com/SimoneGnaccarini/transport-models.git
 cd transport-models
 ```
 
-Create and activate a virtual environment as shown above, then install the package in editable mode:
+Create and activate a virtual environment.
+
+### macOS/Linux
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activatewershell
+py -m venv .venv
+.venv\Scripts\Activate.ps1
+```
+
+Install the package in editable mode:
 
 ```bash
 python -m pip install --upgrade pip
 python -m pip install -e .
 ```
 
-Changes made to the source files will then be available without reinstalling the package.
+Editable mode means that changes made to the files under `src/` are immediately available in the active virtual environment without reinstalling the package.
 
-## Run the tests
+## Running the tests
 
-From the repository root, with the virtual environment active, run:
+From the repository root, with the virtual environment active, install `pytest` if it is not already available:
 
 ```bash
 python -m pip install pytest
+```
+
+Run the complete test suite:
+
+```bash
 python -m pytest -v
 ```
 
-A successful run ends with a summary containing `passed` and no `failed` or `error` entries.
+A successful test run should end without `failed` or `error` entries.
 
-## Updating an existing installation
+Passing tests indicate that the tested cases behave as expected. They do not prove that every possible input, scientific assumption, or numerical condition is correct.
+
+## Updating an installed development version
+
+If you cloned the repository for development, first check for local modifications:
 
 ```bash
-python -m pip install --upgrade --force-reinstall "transport-models @ git+https://github.com/SimoneGnaccarini/transport-models.git@master"
+git status
 ```
 
-For reproducible research, prefer installing a validated release tag or exact commit instead of the moving `master` branch. For example:
+If Git reports:
+
+```text
+nothing to commit, working tree clean
+```
+
+download the latest changes:
+
+```bash
+git pull --rebase
+```
+
+If `pyproject.toml` has changed, update the editable installation:
+
+```bash
+python -m pip install --upgrade -e .
+python -m pip check
+```
+
+If `git status` reports local modifications, commit or save them before pulling.
+
+## Package versions and reproducibility
+
+Installing from `master` retrieves the current state of the main development branch.
+
+For a reproducible analysis, install a release tag:
+
+```bash
+python -m pip install "transport-models @ git+https://github.com/SimoneGnaccarini/transport-models.git@v0.1.0"
+```
+
+Use this command only after the `v0.1.0` tag has actually been created.
+
+Alternatively, install an exact validated commit:
 
 ```bash
 python -m pip install "transport-models @ git+https://github.com/SimoneGnaccarini/transport-models.git@COMMIT_HASH"
 ```
 
-Replace `COMMIT_HASH` with the exact validated Git commit.
+Replace `COMMIT_HASH` with the complete Git commit hash.
 
-## Uninstalling
+## Guidance for students and contributors
 
-```bash
-python -m pip uninstall transport-models
-```
+Students who only need to run an analysis should normally work in the corresponding analysis repository, such as `transport-properties-analysis`.
 
-## Troubleshooting
+They may inspect this repository to understand:
 
-### `git` is not recognized
+- the scientific equations and assumptions;
+- the expected input units;
+- the implementation of thermodynamic and transport models;
+- the automated tests;
+- the package dependencies.
 
-Install Git from <https://git-scm.com/downloads>, close Terminal/PowerShell, reopen it, and run:
+Changes to reusable models should not be made only inside an analysis script. Proposed model changes should be implemented and tested in `transport-models`.
 
-```bash
-git --version
-```
+Contributors should preferably create a separate Git branch and submit the changes for review before merging them into `master`.
 
-### `python` is not recognized on Windows
+## Maintenance recommendations
 
-Try:
+Before publishing a new package version:
 
-```powershell
-py --version
-```
+1. create a fresh virtual environment;
+2. install the package using `python -m pip install .`;
+3. run `python -m pip check`;
+4. run the complete test suite with `python -m pytest -v`;
+5. verify the models against known or validated results;
+6. update the package version in `pyproject.toml`;
+7. commit the validated changes;
+8. create a corresponding Git release tag;
+9. update the dependent analysis repositories to use the validated tag.
 
-When installing Python from python.org, enable the option **Add Python to PATH**.
+## License
 
-### `No module named ...`
+This project is distributed under the MIT License. See the LICENSE file for the complete license text.
 
-Check that the virtual environment is active and that the package is installed in that environment:
-
-```bash
-python -m pip show transport-models
-```
-
-### GitHub authentication error
-
-This repository is currently public, so installation should not require a GitHub account. If it is made private, users must first be granted access and authenticate with GitHub.
-
-## Repository structure
-
-```text
-transport-models/
-├── src/                # package source code
-├── tests/              # automated tests
-├── pyproject.toml      # package metadata and dependencies
-└── README.md           # installation and usage instructions
-```
-
-## Maintenance notes
-
-- Do not commit generated files, virtual environments, caches, or macOS metadata.
-- Include `.DS_Store`, `.venv/`, `__pycache__/`, `.pytest_cache/`, and build artifacts in `.gitignore`.
-- Before publishing a release, run the complete test suite in a newly created virtual environment.
+The software is provided without warranty. Users are responsible for verifying that the models, assumptions, equations, units, and numerical results are appropriate for their application.
