@@ -128,7 +128,7 @@ python -m pip install --upgrade pip
 To install the validated version `v0.1.0`, run:
 
 ```bash
-python -m pip install "transport-models @ git+https://github.com/TUO-USERNAME-GITHUB/transport-models.git@v0.1.0"
+python -m pip install "transport-models @ git+https://github.com/SimoneGnaccarini/transport-models.git@v0.1.0"
 ```
 
 This command:
@@ -192,24 +192,13 @@ import transport_models.solubility_model as sol_models
 The functions can then be called using the module name:
 
 ```python
-concentration = sol_models.Park_model(
-    k_h,
-    C_prime,
-    b,
-    K_agg,
-    n,
-    pressure,
-)
+concentration = sol_models.Park_model(k_h, C_prime, b, K_agg, n, pressure,)
 ```
 
 Another example:
 
 ```python
-error = sol_models.NRMSE(
-    experimental_values,
-    predicted_values,
-    number_of_points,
-)
+error = sol_models.NRMSE(experimental_values, predicted_values, number_of_points,)
 ```
 
 ---
@@ -226,14 +215,7 @@ from transport_models.solubility_model import NRMSE
 They can then be called without the module prefix:
 
 ```python
-concentration = Park_model(
-    k_h,
-    C_prime,
-    b,
-    K_agg,
-    n,
-    pressure,
-)
+concentration = Park_model(k_h, C_prime, b, K_agg, n, pressure,)
 ```
 
 ---
@@ -244,7 +226,7 @@ If another repository depends on `transport-models`, add the following
 line to its `requirements.txt` file:
 
 ```text
-transport-models @ git+https://github.com/TUO-USERNAME-GITHUB/transport-models.git@v0.1.0
+transport-models @ git+https://github.com/SimoneGnaccarini/transport-models.git@v0.1.0
 ```
 
 Then install all project dependencies with:
@@ -280,19 +262,19 @@ A typical versioning scheme is:
 To update from version `v0.1.0` to `v0.1.1`, run:
 
 ```bash
-python -m pip install --upgrade "transport-models @ git+https://github.com/TUO-USERNAME-GITHUB/transport-models.git@v0.1.1"
+python -m pip install --upgrade "transport-models @ git+https://github.com/SimoneGnaccarini/transport-models.git@v0.1.1"
 ```
 
 If the package is listed in another project's `requirements.txt`, change:
 
 ```text
-transport-models @ git+https://github.com/TUO-USERNAME-GITHUB/transport-models.git@v0.1.0
+transport-models @ git+https://github.com/SimoneGnaccarini/transport-models.git@v0.1.0
 ```
 
 to:
 
 ```text
-transport-models @ git+https://github.com/TUO-USERNAME-GITHUB/transport-models.git@v0.1.1
+transport-models @ git+https://github.com/SimoneGnaccarini/transport-models.git@v0.1.1
 ```
 
 Then run:
